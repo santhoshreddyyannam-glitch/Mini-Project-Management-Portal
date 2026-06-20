@@ -1,0 +1,79 @@
+.task-card {
+  display: flex;
+  flex-direction: column;
+  height: 240px;
+  padding: 20px;
+  position: relative;
+}
+
+.task-card-header {
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.task-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.task-card-body {
+  flex-grow: 1;
+  overflow: hidden;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+
+.task-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-card-actions {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--border-color);
+  padding-top: 12px;
+}
+
+.btn-action {
+  font-size: 0.8rem !important;
+  padding: 6px 12px !important;
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+}
+
+.btn-delete {
+  margin-left: auto;
+}
+
+/* Adjust clamp for larger viewport layouts */
+@media (max-width: 576px) {
+  .task-card {
+    height: auto;
+    min-height: 200px;
+  }
+  
+  .task-desc {
+    -webkit-line-clamp: 4;
+  }
+}

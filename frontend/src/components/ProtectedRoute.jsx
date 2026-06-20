@@ -1,0 +1,10 @@
+import React from 'react';
+import { Navigate } from 'react-router-dom';
+import { authService } from '../services/api';
+
+export default function ProtectedRoute({ children }) {
+  if (!authService.isAuthenticated()) {
+    return <Navigate to="/auth" replace />;
+  }
+  return children;
+}
